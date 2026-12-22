@@ -14,7 +14,7 @@ export class Samurai {
   mouse(x, y) { const g = this.g; g.look.x = clamp(g.look.x - x * .0022, -1.1, 1.1); g.look.y = clamp(g.look.y + y * .0016, -.18, .5); }
   get time() { return this.g.fight.stats.time; } stats() { const s = this.g.fight.stats; return { time: s.time, hits: s.hits, perfects: s.perfects }; }
   begin(again) { const g = this.g;
-    g.play(); this.f = g.fight = new Fight({ assist: g.assist }); g.shot = 0; g.back.reset(); g.back.eye = 1; g.hero.play('ready', { fade: 0 }); g.warm(0); g.ui.meter('The Backlog', [33, 66]); g.look.x = g.look.y = 0; g.camYaw = PI; g.camSnap = true; g.world.moonOff = -.13; g.world.setMoon(PI - .13, .37); g.world.followMoon = true; g.world.lastCam = null; g.fx.red.clear(); g.fx.white.clear();
+    g.play(); this.f = g.fight = new Fight({ assist: g.help }); g.shot = 0; g.back.reset(); g.back.eye = 1; g.hero.play('ready', { fade: 0 }); g.warm(0); g.ui.meter('The Backlog', [33, 66]); g.look.x = g.look.y = 0; g.camYaw = PI; g.camSnap = true; g.world.moonOff = -.13; g.world.setMoon(PI - .13, .37); g.world.followMoon = true; g.world.lastCam = null; g.fx.red.clear(); g.fx.white.clear();
     if (again) { g.snd.song(null, { out: .1 }); } g.snd.song('duel', { offset: again ? 4.15 : max(4.15, 0), fade: again ? .05 : .2 }); g.snd.under(1); g.ambient = 14; g.ui.hint('Watch its blade. Block just before it lands, or roll aside.', 6);
   }
   // the camera of the fight: low behind Aide, Aide to the left, the whole giant in the picture
@@ -55,7 +55,7 @@ export class Samurai {
   end() { const g = this.g; g.ui.nohint(); g.ui.show(); g.ui.fade(true, 90); g.mode = 'hold'; g.after(100, () => { g.finish(); g.finAt = -1; g.shot = 0; g.ui.bars(true); g.ui.fade(false, 160); }); }
   sid(p) { const g = this.g; if (p.t < (g.pt ?? 0) || p.state !== g.ps) g.sidN = (g.sidN || 0) + 1; g.pt = p.t; g.ps = p.state; return g.sidN; }
   controls() { const g = this.g;
-    if (g.bot) return g.bot(g.fight); const K = g.keys, Q = g.press, x = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0), y = (K.KeyW || K.ArrowUp ? 1 : 0) - (K.KeyS || K.ArrowDown ? 1 : 0), l = Math.hypot(x, y) || 1, a = g.fight.toBoss(), s = sin(a), c = cos(a);
+    if (g.bot) return g.bot(g.fight); const K = g.keys, Q = g.press, [x, y] = g.axis(), l = Math.hypot(x, y) || 1, a = g.fight.toBoss(), s = sin(a), c = cos(a);
     return { mx: (s * y - c * x) / l, mz: (c * y + s * x) / l, attack: !!(Q.KeyJ || Q.mouse0), dodge: !!(Q.Space || Q.ShiftLeft || Q.ShiftRight), block: !!(K.KeyK || K.mouse2 || Q.KeyK || Q.mouse2) };
   }
   frame(dt, real) {

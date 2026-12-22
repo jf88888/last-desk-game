@@ -6,7 +6,7 @@ A 3D mini game that runs in the browser, contributed by [quantumflare.ai](https:
 
 11:59 pm. One desk, one small assistant, and every unread page in the office is getting up. Help Aide through five scenes: the desk, a sword fight in the rain, an arena, space, and the last blow.
 
-**Play:** https://quantumflare.ai/games/the-last-desk (a computer with keyboard and mouse)
+**Play:** https://quantumflare.ai/games/the-last-desk (computer, phone or tablet)
 
 ## Build it
 
@@ -32,6 +32,8 @@ Then open `play/the-last-desk.html` with a double click. Everything is inside th
 | The last blow | Mouse or W A S D, Space to roll |
 
 P or Esc pauses, M mutes.
+
+On a phone or tablet, hold it sideways: a thumb stick on the left, buttons on the right.
 
 ## Work on it
 

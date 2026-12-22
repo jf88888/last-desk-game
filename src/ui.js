@@ -14,8 +14,9 @@ export class Ui {
   fade(on, ms = 500) { $('fade').style.transitionDuration = ms + 'ms'; $('fade').style.opacity = on ? 1 : 0; }
   bars(on) { $('bars').classList.toggle('on', on); $('brand').classList.toggle('inbar', on); } line(t, top) { if (t) { $('line').textContent = t; $('line').classList.toggle('top', !!top); } $('line').classList.toggle('on', !!t); }
   big(t) { if (t) $('big').textContent = t; $('big').classList.toggle('on', !!t); }
-  skip(on) { $('skip').style.opacity = on ? 1 : 0; }
-  touch(go) { this.loading(''); $('touch').hidden = false; $('anyway').onclick = () => { $('touch').hidden = true; this.loading('Loading…'); go(); }; }
+  skip(on) { this.canSkip = on; $('skip').classList.toggle('on', on); }
+  turn(on) { $('turn').hidden = !on; }
+  say(keys, touch) { return document.body.classList.contains('touch') ? touch : keys; }                // the words for keys, or for a touch screen
   loading(t) { $('load').textContent = t || ''; $('load').style.opacity = t ? 1 : 0; }
   hp(p, b, dt) { this.strength(p); const want = b <= 0 ? 0 : Math.max(1, Math.round(FULL * b / 100)); this.un += (want - this.un) * Math.min(1, dt * 7); if (Math.abs(want - this.un) < 1) this.un = want; this.fill(b, Math.round(this.un).toLocaleString('en-US') + ' unread'); }
   // the bar at the top right: a name, notches, and whether Aide's strength is shown

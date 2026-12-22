@@ -8,7 +8,8 @@ const idle = { state: 'idle', sub: '', t: 0, moving: 0, walkCycle: 0 }, FAR = { 
 
 export function titleShot(g, t, dt) {                                         // behind the menu: Aide left, the giant in the middle, room for words on the right
   if (!g.titled) { g.titled = true; g.back.reset(); g.hero.play('low', { fade: 0 }); moon(g, 8, 120, 38); }
-  g.hero.place(-3.9, 0, 0, 158 * D); const b = { ...FAR, x: 1.6 }; g.back.update(dt, b); g.warm(.0); cam(g, V(-3.2 + .25 * Math.sin(t * .12), -11.4, 1.05), V(5.4 + .3 * Math.sin(t * .09), 10, 5.2), fov(24), .010);
+  g.hero.place(-3.9, 0, 0, 158 * D); const b = { ...FAR, x: 1.6 }; g.back.update(dt, b); g.warm(.0); if (g.cam.aspect < .8) return cam(g, V(-2.4 + .25 * Math.sin(t * .12), -20, 2.2), V(-1.1 + .3 * Math.sin(t * .09), 10, -.5), 58, .010); // a phone held upright: both of them above the words
+  cam(g, V(-3.2 + .25 * Math.sin(t * .12), -11.4, 1.05), V(5.4 + .3 * Math.sin(t * .09), 10, 5.2), fov(24), .010);
 }
 export const INTRO = 7.9;
 export function intro(g, t, dt) {
