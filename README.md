@@ -33,7 +33,7 @@ Then open `play/the-last-desk.html` with a double click. Everything is inside th
 
 P or Esc pauses, M mutes.
 
-On a phone or tablet, hold it sideways: a thumb stick on the left, buttons on the right.
+On a phone or tablet, hold it sideways: a thumb stick on the left, buttons on the right. Safari on iPhones has no full screen for games: tap Share, then Add to Home Screen, and open the game from there.
 
 ## Work on it
 
