@@ -1,0 +1,12 @@
+// node tools/test/look.cjs <name>   single full-size pictures of moments that are easy to miss
+const { open } = require('./lib.cjs'), only = process.argv[2]; const wait = ms => new Promise(r => setTimeout(r, ms));
+const go = (g, id) => g.evaluate(id => { GAME.go(GAME.lvs.findIndex(l => l.id === id), true); GAME.ui.fade(false, 1); }, id);
+const J = {
+  title: async ({ g, run, snap }) => { await run(1); await wait(1000); await snap('lk_title'); },
+  arena: async ({ g, run, snap }) => { await go(g, 'arena'); await g.evaluate(() => { GAME.lv.begin(); GAME.bot = () => ({ call: [0, 0, 0] }); }); for (let i = 0; i < 400; i++) { await run(1 / 30); const v = await g.evaluate(() => { const v = GAME.lv.r.vol[0]; return v ? v.t / v.T : 0; }); if (v > .45) break; } await wait(400); await snap('lk_arena1'); await run(.35); await snap('lk_arena2'); await run(.7); await snap('lk_arena3'); },
+  space: async ({ g, run, snap }) => { await go(g, 'space'); await g.evaluate(() => { GAME.lv.begin(); GAME.bot = r => ({ fire: r.t % 1.5 < .9, mx: Math.sin(r.t), my: Math.cos(r.t * 1.3) * .6 }); }); await run(5.2); await wait(400); await snap('lk_space1'); for (let i = 0; i < 300; i++) { await run(1 / 30); if (await g.evaluate(() => GAME.lv.pops.some(p => p.t < .3 && p.t > .1))) break; } await snap('lk_space2'); },
+  dive: async ({ g, run, snap }) => { await go(g, 'last'); await g.evaluate(() => { GAME.lv.begin(); GAME.bot = () => ({}); }); await run(5.6); await wait(400); await snap('lk_dive'); },
+  card: async ({ g, run, snap }) => { await go(g, 'last'); await g.evaluate(() => { GAME.lv.begin(); GAME.run = { from: 0, time: 236, hits: 7, perfects: 21, tries: 6 }; GAME.lv.to('morning'); }); await wait(700); await run(3.3); await wait(900); await snap('lk_morning'); await g.evaluate(() => GAME.lv.to('card')); await wait(700); await run(3); await wait(1100); await snap('lk_card'); await g.setViewport({ width: 900, height: 1100 }); await wait(400); await run(.2); await wait(300); await snap('lk_card_tall'); },
+  ends: async ({ g, run, snap }) => { await go(g, 'samurai'); await g.evaluate(() => { GAME.lv.begin(); GAME.fight.b.hp = 0; GAME.lv.end(); }); for (const t of [3, 5, 6.6, 7.4, 8.4]) { await run(t - (J.l || 0)); J.l = t; await wait(200); await snap('lk_sam' + t); } },
+};
+(async () => { const o = await open('hold', 1600, 900); await J[only](o); console.log(only, 'errors', o.er.length ? o.er.slice(0, 4) : 'none'); await o.b.close(); })().catch(e => { console.log(only, 'FAILED', e.message); process.exit(1); });

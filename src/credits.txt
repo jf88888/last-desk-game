@@ -1,0 +1,34 @@
+The Last Desk
+A mini game by QuantumFlare AI, https://quantumflare.ai
+
+Aide, the logo, the story and the film "The Last Desk" belong to QuantumFlare AI.
+
+Music
+Music generated with AI, using MiniMax-Music3.
+
+Game code
+three.js 0.188, MIT licence, Copyright 2010-2026 three.js authors, https://threejs.org
+
+Models, textures and sky
+Poly Haven, https://polyhaven.com, CC0: antique_katana_01, wooden_lantern_01, grass_medium_01, brown_mud_02, desk_lamp_arm_01, moon_rock_01, moon_rock_03, moon_rock_05, moon_rock_06, oak_veneer_01, aerial_sand, sandstone_blocks_05, kloofendal_48d_partly_cloudy_puresky.
+
+Recordings
+From freesound.org, all CC0 1.0:
+"Heavy rain outside my room.wav" by maaark, https://freesound.org/people/maaark/sounds/23234
+"Heavy Rain & Wind.aif" by jackcursham, https://freesound.org/people/jackcursham/sounds/467326
+"Thunder Clap And Rumble #2" by Kinoton, https://freesound.org/people/Kinoton/sounds/469612
+"Thunder Clap" by DaniloSFX, https://freesound.org/people/DaniloSFX/sounds/672776
+"Thunder Clap" by kangaroovindaloo, https://freesound.org/people/kangaroovindaloo/sounds/585077
+"Papers Flapping; Intense; 2.wav" by RossBell, https://freesound.org/people/RossBell/sounds/389438
+"Papers Flapping; Intense.wav" by RossBell, https://freesound.org/people/RossBell/sounds/389440
+"Fast Page Turn - 4" by SpaceJoe, https://freesound.org/people/SpaceJoe/sounds/484910
+"Wind Gust" by crashoverride6, https://freesound.org/people/crashoverride6/sounds/146932
+"Footsteps_Wood_Indoor_ Soft" by Svyato, https://freesound.org/people/Svyato/sounds/404799
+"Quiet Page Turn - 7" by SpaceJoe, https://freesound.org/people/SpaceJoe/sounds/484967
+"bird chirps3.wav" by keweldog, https://freesound.org/people/keweldog/sounds/182796
+"Clock Tick (Tik Tak)" by KaosMakinesi, https://freesound.org/people/KaosMakinesi/sounds/403001
+"Vintage Keyboard 1" by jim-ph, https://freesound.org/people/jim-ph/sounds/194795
+All other sounds were made for this game.
+
+Fonts
+Cinzel and Bricolage Grotesque, SIL Open Font License 1.1. The licence texts follow, then the MIT licence of three.js.

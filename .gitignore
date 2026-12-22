@@ -1,0 +1,17 @@
+node_modules/
+play/
+.t/
+__pycache__/
+*.log
+.env*
+
+# private notes
+/CLAUDE.md
+/HANDOFF.md
+
+# large source files, not published
+/tools/aide/aide.blend
+/tools/aide/tex/aide_*.png
+/tools/audio/song/
+/tools/props/*/
+/tools/props/*.hdr
