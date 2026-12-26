@@ -15,7 +15,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .lay.on .hot{pointer-events:auto}
 h1,h2,.cin{font-family:Cinzel,serif;font-weight:600;letter-spacing:.06em;text-shadow:0 .1em .7em rgba(0,0,0,.55)}
 .col{position:absolute;right:max(6vw,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:clamp(290px,34vw,620px);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,calc(var(--u)*1.5),26px)}
-.first{display:flex;align-items:center;gap:16px}.first button{flex:none}#home{max-width:15.5em}
+.first{display:flex;align-items:center;gap:16px}.first button{flex:none}
 .credit{position:absolute;right:var(--sr);bottom:clamp(12px,2.6vh,32px);margin:0;font-size:clamp(14px,calc(var(--u)*1.05),19px);color:#f3efe6;text-shadow:0 1px 6px #02040a,0 0 2px #02040a}
 .brand{--m:clamp(26px,calc(var(--u)*2.7),60px);position:absolute;left:var(--sl);top:clamp(16px,3.6vh,46px);display:flex;align-items:center;gap:var(--m);color:var(--cream);text-decoration:none;font:600 clamp(16px,calc(var(--u)*1.5),32px)/1 Cinzel,serif;letter-spacing:.06em;white-space:nowrap}
 .brand img{display:block;height:calc(var(--m)*1.174);width:auto;margin:calc(var(--m)*-.087)} /* the mark is --m tall inside its picture; the lettering stays --m away from it */
@@ -97,6 +97,11 @@ body.touch #boss{right:calc(var(--sr) + 58px);width:clamp(250px,34vw,420px);whit
 body.touch #skip{pointer-events:none}body.touch #skip.on{pointer-events:auto;color:var(--cream);border:1.5px solid rgba(246,237,221,.4);border-radius:999px;padding:.75em 1.4em;background:rgba(16,26,56,.6)}body.touch #skip i,body:not(.touch) #skip b{display:none}#skip i{font-style:normal}
 body.touch #keys{display:none}
 #turn:not([hidden]){position:fixed;inset:0;background:#04060c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2em;padding:2em;text-align:center}#turn svg{width:92px;height:92px;animation:turn 2.6s ease-in-out infinite}@keyframes turn{0%,25%{transform:none}55%,100%{transform:rotate(-90deg)}}
+/* how to put the game on an iPhone's Home Screen */
+#how:not([hidden]){position:fixed;inset:0;overflow:auto;touch-action:pan-y;background:#060a18;display:grid;grid-template:auto 1fr/1fr auto;gap:18px;align-items:center;padding:max(18px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}#how h2{font-size:24px}
+#hsteps{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));align-self:center;counter-reset:h}#hsteps li{counter-increment:h;padding:0 14px;border-left:1px solid rgba(246,237,221,.2)}#hsteps svg{display:block;width:min(100%,150px);fill:none;stroke:rgba(246,237,221,.42);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#hsteps .lit{stroke:var(--red);stroke-width:3}#hsteps .dot{stroke-width:4.5}
+#hsteps b{display:block;font-size:17px;line-height:1.2;margin:10px 0 4px}#hsteps i{font:inherit;font-family:system-ui,sans-serif}#hsteps b::before{content:counter(h) ". ";color:var(--orange)}#hsteps p{font-size:15px;line-height:1.35}
+@media (max-width:560px){#how:not([hidden]){align-items:start}#hsteps{grid-template-columns:1fr;align-self:start}#hsteps li{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;border-left:0;border-top:1px solid rgba(246,237,221,.2);padding:12px 0}#hsteps b{margin-top:0}}
 @media (max-height:480px) and (min-aspect-ratio:1/1){
 .col{gap:9px;width:clamp(300px,42vw,430px);max-height:96%;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}h1{font-size:32px}h2{font-size:26px}p{font-size:15px;line-height:1.35}button{font-size:16px}.scenes{gap:6px}.scenes p{font-size:14px}.set{gap:4px 14px;font-size:15px}dl{font-size:15px;gap:1px 1.4em}#line{font-size:24px}#card .full img{height:34px}#pause .col{width:clamp(320px,50vw,500px)}#pause .row{gap:7px}#pause .row button{padding:.58em .9em;font-size:15px}select{padding:.2em .5em}
 }
@@ -112,7 +117,7 @@ body.touch #keys{display:none}
 <div id="title" class="lay"><p class="credit">Music generated with AI, using MiniMax-Music3</p><div class="col hot">
 <h1>The Last Desk</h1>
 <p>11:59 pm. One desk, one small assistant, and every unread page in the office is getting up.</p>
-<div class="first"><button class="go" id="start">Start</button><p id="home" hidden>For full screen, tap Share, then Add to Home Screen.</p></div>
+<div class="first"><button class="go" id="start">Start</button><button id="inst" hidden></button></div>
 <div class="scenes"><p>Or go straight to a scene</p><button id="go-desk">The desk</button><button id="go-samurai">The samurai field</button><button id="go-arena">The arena</button><button id="go-space">Space</button><button id="go-last">The last blow</button></div>
 </div></div>
 <div id="cine" class="lay"><div id="line"></div><h1 id="big"></h1><div id="skip"><i>Press <kbd>Space</kbd> to skip</i><b>Skip</b></div></div>
@@ -122,7 +127,7 @@ body.touch #keys{display:none}
 <div id="pad"><div id="zone"></div><div id="view"></div><div id="stick"><div id="knob"></div></div><div id="acts"></div><button id="hold" aria-label="Pause"></button></div></div>
 <div id="pause" class="lay"><div class="col hot">
 <h2>Paused</h2>
-<div class="row"><button class="go" id="resume">Keep going</button><button id="restart">Start this scene again</button><button id="totitle">Scenes</button></div>
+<div class="row"><button class="go" id="resume">Keep going</button><button id="restart">Start this scene again</button><button id="totitle">Scenes</button><button id="inst2" hidden></button></div>
 <div class="set"><label for="vol">Volume</label><input id="vol" type="range" min="0" max="100"><label for="mus">Music</label><input id="mus" type="range" min="0" max="100"><label for="mute">Mute</label><input id="mute" type="checkbox"><label for="calm">Softer flashes, less shake</label><input id="calm" type="checkbox"><label for="qual">Picture</label><select id="qual"><option value="auto">Automatic</option><option value="2">Best</option><option value="1">Medium</option><option value="0">Fast</option></select></div>
 <div class="keys" id="keys"></div>
 </div></div>
@@ -132,6 +137,7 @@ body.touch #keys{display:none}
 <a id="brand" class="brand" href="https://quantumflare.ai" target="_blank" rel="noopener"><img src="/*LOGO*/" width="302" height="256" alt="QuantumFlare AI" draggable="false"><span>quantumflare.ai</span></a>
 <div id="fade"></div><div id="load">Loading…</div>
 <div id="turn" hidden><svg viewBox="0 0 48 48" fill="none" stroke="#f6eddd" stroke-width="2.4" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M22 38.5h4" stroke-linecap="round"/></svg><h2>Turn your phone sideways</h2><p>If the picture doesn't turn, switch off the rotation lock.</p></div>
+<section id="how" role="dialog" aria-modal="true" aria-labelledby="hh" hidden><h2 id="hh">The Last Desk in full screen</h2><button id="hclose">Close</button><ol id="hsteps"></ol></section>
 <script>/*APP*/</script>
 </body>
 </html>

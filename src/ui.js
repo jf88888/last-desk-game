@@ -1,7 +1,7 @@
 // Words, bars and buttons.
 const $ = i => document.getElementById(i); export const FULL = 9999;
 const PAGE = '<svg viewBox="0 0 34 42"><path class="none" d="M3 2.5h19l9 9v28H3z"/><path class="body" d="M3 2.5h19l9 9v28H3z"/><path class="fold" d="M22 2.5l9 9H22z"/></svg>';
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem('lastdesk.' + k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem('lastdesk.' + k, JSON.stringify(v)); } catch { } };
+export const load = (k, d) => { try { return JSON.parse(localStorage.getItem('lastdesk.' + k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem('lastdesk.' + k, JSON.stringify(v)); } catch { } };
 const clamp01 = x => Math.max(0, Math.min(1, x));
 export class Ui {
   constructor() { this.set = load('set', { vol: 90, mus: 75, mute: false, calm: matchMedia('(prefers-reduced-motion:reduce)').matches, qual: 'auto' }); this.best = load('best', null); this.lays = ['title', 'cine', 'hud', 'pause', 'lose', 'ask', 'card']; $('life').innerHTML = PAGE.repeat(5); this.pages = [...$('life').children]; this.un = FULL; this.seen = {}; }

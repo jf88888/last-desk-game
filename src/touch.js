@@ -11,8 +11,7 @@ const SETS = {
 };
 export class Touch {
   constructor(g) {
-    this.g = g; $('home').hidden = !/iPhone|iPod/.test(navigator.userAgent) || !!navigator.standalone || !location.protocol.startsWith('http');   // Safari on iPhones has no full screen for games, only for pages on the Home Screen
-    this.x = this.y = 0; this.held = new Set(); this.set(PHONE || matchMedia('(pointer: coarse)').matches);
+    this.g = g; this.x = this.y = 0; this.held = new Set(); this.set(PHONE || matchMedia('(pointer: coarse)').matches);
     // a laptop with a touch screen: whatever was used last counts
     addEventListener('pointerdown', e => { if (e.pointerType === 'touch') this.set(true); else if (!PHONE) this.set(false); }, true); addEventListener('keydown', () => { if (!PHONE) this.set(false); }, true);
     const pad = $('pad'), stop = e => e.preventDefault(); for (const n of ['touchstart', 'touchmove']) pad.addEventListener(n, stop, { passive: false }); for (const n of ['gesturestart', 'dblclick']) document.addEventListener(n, stop, { passive: false });

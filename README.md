@@ -33,7 +33,7 @@ Then open `play/the-last-desk.html` with a double click. Everything is inside th
 
 P or Esc pauses, M mutes.
 
-On a phone or tablet, hold it sideways: a thumb stick on the left, buttons on the right. Safari on iPhones has no full screen for games: tap Share, then Add to Home Screen, and open the game from there.
+On a phone or tablet, hold it sideways: a thumb stick on the left, buttons on the right. To get it on the Home Screen, where it opens in full screen, use the button next to Start: "Install the game" on Android (when Chrome offers it), or "Get full screen" on an iPhone, which shows the steps.
 
 ## Work on it
 

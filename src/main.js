@@ -13,6 +13,7 @@ import { Sound } from './sound.js';
 import { Ui } from './ui.js';
 import { AIR } from './world.js';
 import { Touch } from './touch.js';
+import { Install } from './install.js';
 import { Desk } from './desk.js';
 import { Samurai } from './samurai.js';
 import { Arena } from './arena.js';
@@ -68,6 +69,7 @@ class Game {
     addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || !(game() || film()) || e.target.closest?.('.hot,.brand')) return; if (film()) return skip(); if (document.pointerLockElement !== el) this.lock(); this.press['mouse' + e.button] = this.keys['mouse' + e.button] = 1; }); addEventListener('pointerup', e => { this.keys['mouse' + e.button] = 0; });
     addEventListener('mousemove', e => { if (game() && document.pointerLockElement === el) this.lv.mouse?.(e.movementX, e.movementY); else if (this.mode === 'ask') this.lv.point?.(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }); document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && game() && this.locked) this.pause(true); this.locked = !!document.pointerLockElement; }); document.addEventListener('visibilitychange', () => { if (document.hidden && game()) this.pause(true); });
     addEventListener('pointermove', e => { if (e.pointerType === 'touch' && this.mode === 'ask') this.lv.point?.(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }); document.getElementById('skip').addEventListener('click', () => { if (film() && ui.canSkip) skip(); });
+    this.install = new Install(() => snd.play('click', { vol: .6, rev: .1 }));
     ui.bind(a => { if (a === 'hover') return snd.play('hover', { vol: .35, rev: 0 }); if (a === 'settings') { const l = ui.set.qual === 'auto' ? this.level : +ui.set.qual; this.settings(); if (l !== this.level) { this.level = l; this.quality(); } return; } if (a !== 'approve') snd.play('click', { vol: .6, rev: .1 }); if (a === 'start') this.start(0); if (a.startsWith('go:')) this.start(this.lvs.findIndex(l => l.id === a.slice(3))); if (a === 'resume') this.pause(false); if (a === 'restart') { const lost = this.mode === 'lose'; snd.pause(false); this.lock(); if (!lost) { const s = this.lv.stats(); this.run.time += s.time; this.run.hits += s.hits; } this.mode = 'hold'; this.cut(() => this.lv.begin(true)); } if (a === 'title') { snd.pause(false); this.mode = 'hold'; this.cut(() => this.toTitle()); } if (a === 'approve') this.lv.approve?.(); if (a === 'notyet') this.lv.notyet?.(); });
   }
   lock() { if (this.pad.on) return void this.pad.wide(); try { const p = this.R.domElement.requestPointerLock?.(); p?.catch?.(() => { }); } catch { } }
